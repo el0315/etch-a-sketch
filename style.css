@@ -35,3 +35,19 @@
 .grid-square:active {
     background-color: black;
 }
+
+.controls-section {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.squares-per-side-slider-container {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    width: 200px;
+}
+
+#squares-per-side-slider {
+    margin-top: 5px;
+}

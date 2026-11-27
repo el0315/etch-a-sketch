@@ -1,33 +1,42 @@
+const SKETCH_GRID_AREA = 400
 const squaresPerSideSlider = document.getElementById("squares-per-side-slider");
-const sliderValueOutput = document.getElementById("slider-value")
-
+const sliderValueOutput = document.getElementById("slider-value");
+const gridSquareDimensions = (SKETCH_GRID_AREA / sliderValueOutput.textContent)
 
 squaresPerSideSlider.addEventListener("input", (event) => {
-    sliderValueOutput.textContent = event.target.value
-})
+  sliderValueOutput.textContent = event.target.value;
+  const gridSquareDimensions = (SKETCH_GRID_AREA / sliderValueOutput.textContent);
+  generateSketchGrid(sliderValueOutput.textContent, gridSquareDimensions);
+});
 
-function generateGridSquare() {
+function generateGridSquare(gridSquareDimensions) {
   const gridSquare = document.createElement("div");
   gridSquare.classList.add("grid-square");
-//   gridSquare.textContent = "*";
+  gridSquare.style.width = `${gridSquareDimensions}px`;
+  gridSquare.style.height = `${gridSquareDimensions}px`;
   return gridSquare;
 }
 
-function generateRow(numSquaresPerSide) {
+function generateRow(numSquaresPerSide, gridSquareDimensions) {
   const row = document.createElement("div");
   row.classList.add("row");
-//   row.textContent = "row";
   for (let i = 1; i <= numSquaresPerSide; i++) {
-    row.appendChild(generateGridSquare());
+    row.appendChild(generateGridSquare(gridSquareDimensions));
   }
   return row;
 }
 
-function generateSketchGrid(numSquaresPerSide) {
+function generateSketchGrid(numSquaresPerSide, gridSquareDimensions) {
   const sketchContainer = document.querySelector(".sketch-container");
+
+  //needed to replace existing grid squares, if they exist
+  sketchContainer.replaceChildren();
+
   for (let i = 1; i <= numSquaresPerSide; i++) {
-    sketchContainer.append(generateRow(numSquaresPerSide));
+    sketchContainer.append(
+      generateRow(numSquaresPerSide, gridSquareDimensions),
+    );
   }
 }
 
-generateSketchGrid(16)
+generateSketchGrid(document.getElementById("slider-value").textContent, gridSquareDimensions);
