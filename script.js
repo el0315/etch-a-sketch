@@ -1,3 +1,10 @@
+const squaresPerSideSlider = document.getElementById("squares-per-side-slider");
+const sliderValueOutput = document.getElementById("slider-value")
+
+
+squaresPerSideSlider.addEventListener("input", (event) => {
+    sliderValueOutput.textContent = event.target.value
+})
 
 function generateGridSquare() {
   const gridSquare = document.createElement("div");

@@ -8,7 +8,6 @@
     <script src="script.js" defer></script>
   </head>
   <body>
-    <label for="volume">Squares per side:</label>
     <input
       type="range"
       id="squares-per-side-slider"
@@ -16,8 +15,9 @@
       min="10"
       max="100"
       value="50"
-      step="5"
+      step="1"
     />
+    <p>Squares per side: <span id="slider-value">50</span></p>
     <div class="sketch-container"></div>
   </body>
 </html>
