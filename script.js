@@ -1,13 +1,7 @@
-const SKETCH_GRID_AREA = 400
+const SKETCH_GRID_AREA = 400;
 const squaresPerSideSlider = document.getElementById("squares-per-side-slider");
 const sliderValueOutput = document.getElementById("slider-value");
-const gridSquareDimensions = (SKETCH_GRID_AREA / sliderValueOutput.textContent)
-
-squaresPerSideSlider.addEventListener("input", (event) => {
-  sliderValueOutput.textContent = event.target.value;
-  const gridSquareDimensions = (SKETCH_GRID_AREA / sliderValueOutput.textContent);
-  generateSketchGrid(sliderValueOutput.textContent, gridSquareDimensions);
-});
+const gridSquareDimensions = SKETCH_GRID_AREA / sliderValueOutput.textContent;
 
 function generateGridSquare(gridSquareDimensions) {
   const gridSquare = document.createElement("div");
@@ -39,4 +33,34 @@ function generateSketchGrid(numSquaresPerSide, gridSquareDimensions) {
   }
 }
 
-generateSketchGrid(document.getElementById("slider-value").textContent, gridSquareDimensions);
+squaresPerSideSlider.addEventListener("input", (event) => {
+  sliderValueOutput.textContent = event.target.value;
+  const gridSquareDimensions = SKETCH_GRID_AREA / sliderValueOutput.textContent;
+  generateSketchGrid(sliderValueOutput.textContent, gridSquareDimensions);
+});
+
+generateSketchGrid(
+  document.getElementById("slider-value").textContent,
+  gridSquareDimensions,
+);
+
+
+function colorGridSquares(event) {
+  const gridSquare = event.target.closest(".grid-square");
+  if ((event.buttons & 1) === 1) {
+    if (gridSquare != null) {
+      gridSquare.style.backgroundColor = "black";
+    }
+  } else if (event.buttons  === 2) {
+    if (gridSquare != null) {
+        console.log("right mouse clicked")
+      gridSquare.style.backgroundColor = "white";
+    }
+  }
+}
+
+const sketchContainer = document.querySelector(".sketch-container");
+sketchContainer.addEventListener("contextmenu", (event) => {
+    event.preventDefault();
+})
+sketchContainer.addEventListener("mousemove", colorGridSquares);

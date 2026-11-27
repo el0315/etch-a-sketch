@@ -36,6 +36,10 @@
     background-color: black;
 }
 
+.grid-square-colored {
+    background-color: black;
+}
+
 .controls-section {
     display: flex;
     justify-content: flex-end;
