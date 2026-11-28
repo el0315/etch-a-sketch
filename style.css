@@ -1,76 +1,106 @@
 * {
-    border: 0;
-    margin: 0;
-    box-sizing: border-box;
-    font-family: sans-serif;
-    /* outline: 2px solid blue; */
+  border: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+  /* outline: 2px solid blue; */
 }
 
 .row {
-    display: flex;
+  display: flex;
 }
 
 .sketch-container {
-    border: 2px solid black;
-    margin-top: 40px;
-    margin-left: auto;
-    margin-right: auto;
-    max-width: fit-content;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 40px 80px;
-    padding-top: 60px;
-    border-radius: 20px;
-    background-color:#d81111ec;
+  border: 2px solid black;
+  margin-top: 40px;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: fit-content;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 80px;
+  border-radius: 20px;
+  background-color: #d81111ec;
 }
 
 .grid-square {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: white;
 }
 .grid-square:hover {
-    background-color: rgba(0, 0, 0, 0.90);
+  background-color: rgba(0, 0, 0, 0.9);
 }
 
 .grid-square-colored {
-    background-color: black;
+  background-color: black;
 }
 
 .controls-section {
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
 }
 
 .squares-per-side-slider-container {
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    width: 200px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  width: 200px;
 }
 
 #squares-per-side-slider {
-    margin-top: 5px;
+  margin-top: 5px;
 }
 
-.clear-button {
- padding: 5px;
- margin: 25px;
- border-radius: 8px;
- border: 2px solid gray;
- cursor: pointer;
- background-color: lightgray;
- font-size: 18px
+.buttons-container {
+  display: flex;
+}
+
+.clear-button,
+.rainbow-mode-button {
+  padding: 5px;
+  margin: 25px;
+  border-radius: 8px;
+  border: 2px solid gray;
+  cursor: pointer;
+  background-color: lightgray;
+  font-size: 18px;
 }
 
 .clear-button:hover {
-    background-color: darkgray;
+  background-color: darkgray;
 }
 
 .clear-button:active {
-    background-color: gray;
+  background-color: gray;
+}
+
+.rainbow-mode-button {
+  background: linear-gradient(45deg, #f090d8, #87dac5, #f3da4e);
+  border: 2px solid rebeccapurple;
+}
+
+.rainbow-mode-button:hover,
+.rainbow-mode-button.active {
+  border: 2px solid hsl(300, 100%, 50%);
+  background: linear-gradient(
+    45deg,
+    hsl(315, 76%, 55%),
+    hsl(165, 53%, 49%),
+    hsl(51, 87%, 43%)
+  );
+}
+
+.rainbow-mode-button:active,
+.rainbow-mode-button.active:hover {
+  background: linear-gradient(
+    45deg,
+    hsl(315, 76%, 35%),
+    hsl(165, 53%, 29%),
+    hsl(51, 87%, 23%)
+  );
 }

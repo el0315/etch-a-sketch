@@ -17,6 +17,11 @@ clearButton.addEventListener("click", () => {
   gridSquares.forEach((gridSquare) => (gridSquare.style.backgroundColor = ""));
 });
 
+const rainbowModeButton = document.querySelector(".rainbow-mode-button")
+rainbowModeButton.addEventListener("click", () => {
+  rainbowModeButton.classList.toggle("active")
+})
+
 function generateGridSquare(gridSquareDimensions) {
   
   const gridSquare = document.createElement("div");
@@ -59,6 +64,7 @@ function colorGridSquares(event) {
     }
   }
 }
+
 
 //Initial etch-a-sketch creation
 generateSketchGrid(Number(squaresPerSideSlider.value));
