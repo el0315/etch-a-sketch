@@ -3,33 +3,32 @@
   margin: 0;
   box-sizing: border-box;
   font-family: sans-serif;
-  /* outline: 2px solid blue; */
+  outline: 1px solid #eee;
+}
+
+body {
+  background-color: hsl(55, 67%, 90%);
 }
 
 .row {
   display: flex;
+  flex: 1;
 }
 
 .sketch-container {
+  display: flex;
+  width: 500px;
+  height: 500px;
   border: 2px solid black;
   margin-top: 40px;
   margin-left: auto;
   margin-right: auto;
-  max-width: fit-content;
-  display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 40px 80px;
-  border-radius: 20px;
-  background-color: #d81111ec;
 }
 
 .grid-square {
-  display: flex;
-  justify-content: center;
-  align-items: center;
   background-color: white;
+  flex: 1;
 }
 .grid-square:hover {
   background-color: rgba(0, 0, 0, 0.9);
@@ -39,31 +38,33 @@
   background-color: black;
 }
 
-.controls-section {
+.ui-container {
   display: flex;
-  justify-content: space-around;
-  align-items: center;
+}
+
+.controls-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-left: 50px;
+  gap: 20px;
 }
 
 .squares-per-side-slider-container {
-  padding: 20px;
   display: flex;
   flex-direction: column;
   width: 200px;
 }
 
-#squares-per-side-slider {
-  margin-top: 5px;
-}
-
 .buttons-container {
   display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .clear-button,
 .rainbow-mode-button {
   padding: 5px;
-  margin: 25px;
   border-radius: 8px;
   border: 2px solid gray;
   cursor: pointer;

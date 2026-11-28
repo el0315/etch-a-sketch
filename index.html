@@ -8,24 +8,26 @@
     <script src="script.js" defer></script>
   </head>
   <body>
-    <div class="sketch-container"></div>
-    <div class="controls-section">
-      <div class="squares-per-side-slider-container">
-        <p>Squares per side: <span id="slider-value">60</span></p>
-        <input
-          type="range"
-          id="squares-per-side-slider"
-          name="volume"
-          min="10"
-          max="100"
-          value="60"
-          step="5"
-        />
+    <div class="ui-container">
+      <div class="controls-container">
+        <div class="squares-per-side-slider-container">
+          <p>Squares per side: <span id="slider-value">35</span></p>
+          <input
+            type="range"
+            id="squares-per-side-slider"
+            name="volume"
+            min="10"
+            max="64"
+            value="35"
+            step="1"
+          />
+        </div>
+        <div class="buttons-container">
+          <button class="rainbow-mode-button">Rainbow Mode</button>
+          <button class="clear-button">Clear</button>
+        </div>
       </div>
-      <div class="buttons-container">
-        <button class="rainbow-mode-button">Rainbow Mode</button>
-        <button class="clear-button">Clear</button>
-      </div>
+      <div class="sketch-container"></div>
     </div>
   </body>
 </html>

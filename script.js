@@ -1,4 +1,4 @@
-const SKETCH_GRID_AREA = 400;
+// const SKETCH_GRID_AREA = 400;
 const squaresPerSideSlider = document.getElementById("squares-per-side-slider");
 const sliderValueOutput = document.getElementById("slider-value");
 let rainbowMode = false;
@@ -40,33 +40,28 @@ function getPenColor() {
   return penColor;
 }
 
-function generateGridSquare(gridSquareDimensions) {
+function generateGridSquare() {
   const gridSquare = document.createElement("div");
   gridSquare.classList.add("grid-square");
-  gridSquare.style.width = `${gridSquareDimensions}px`;
-  gridSquare.style.height = `${gridSquareDimensions}px`;
   return gridSquare;
 }
 
-function generateRow(numSquaresPerSide, gridSquareDimensions) {
+function generateRow(numSquaresPerSide) {
   const row = document.createElement("div");
   row.classList.add("row");
   for (let i = 1; i <= numSquaresPerSide; i++) {
-    row.appendChild(generateGridSquare(gridSquareDimensions));
+    row.appendChild(generateGridSquare());
   }
   return row;
 }
 
 function generateSketchGrid(numSquaresPerSide) {
-  const gridSquareDimensions = SKETCH_GRID_AREA / numSquaresPerSide;
-  //needed to replace existing grid squares, if they exist
-  sketchContainer.replaceChildren();
-
+  const rows = [];
   for (let i = 0; i < numSquaresPerSide; i++) {
-    sketchContainer.append(
-      generateRow(numSquaresPerSide, gridSquareDimensions),
-    );
+    rows.push(generateRow(numSquaresPerSide));
   }
+  //needed to replace existing grid squares, if they exist
+  sketchContainer.replaceChildren(...rows);
 }
 
 function colorGridSquares(event) {
