@@ -35,8 +35,12 @@ body {
 .grid-square {
   background-color: white;
   flex: 1;
+}
+
+.grid-square.show-gridlines {
   outline: 1px solid #eee;
 }
+
 .grid-square:hover {
   background-color: rgba(0, 0, 0, 0.9);
 }

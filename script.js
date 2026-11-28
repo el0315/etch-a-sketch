@@ -17,6 +17,17 @@ clearButton.addEventListener("click", () => {
   gridSquares.forEach((gridSquare) => (gridSquare.style.backgroundColor = ""));
 });
 
+const toggleGridlinesButton = document.querySelector(
+  ".toggle-gridlines-button",
+);
+
+toggleGridlinesButton.addEventListener("click", () => {
+  const gridSquares = document.querySelectorAll(".grid-square");
+  gridSquares.forEach((gridSquare) =>
+    gridSquare.classList.toggle("show-gridlines"),
+  );
+});
+
 const rainbowModeButton = document.querySelector(".rainbow-mode-button");
 rainbowModeButton.addEventListener("click", () => {
   rainbowModeButton.classList.toggle("active");
