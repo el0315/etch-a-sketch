@@ -1,3 +1,4 @@
+const DEFAULT_PEN_COLOR = "rgb(255, 255, 255, 0.8)";
 const squaresPerSideSlider = document.getElementById("squares-per-side-slider");
 const sliderValueOutput = document.getElementById("slider-value");
 let rainbowMode = false;
@@ -44,22 +45,11 @@ rainbowModeButton.addEventListener("click", () => {
   }
 });
 
-function getPenColor() {
-  let penColor;
-  if (rainbowMode) {
-    let R = Math.floor(Math.random() * 256);
-    let G = Math.floor(Math.random() * 256);
-    let B = Math.floor(Math.random() * 256);
-    penColor = `rgb(${R},${G},${B})`;
-  } else {
-    penColor = "#36454F";
-  }
-  return penColor;
-}
 
 function generateGridSquare() {
   const gridSquare = document.createElement("div");
   gridSquare.classList.add("grid-square");
+  gridSquare.addEventListener("mouseenter", (event) => colorGridSquares(event, gridSquare))
   return gridSquare;
 }
 
@@ -79,7 +69,7 @@ function generateSketchGrid(numSquaresPerSide) {
   }
   //needed to replace existing grid squares, if they exist
   sketchContainer.replaceChildren(...rows);
-  updateGridlines()
+  updateGridlines();
 }
 
 function updateGridlines() {
@@ -95,15 +85,29 @@ function updateGridlines() {
   }
 }
 
-function colorGridSquares(event) {
-  const gridSquare = event.target.closest(".grid-square");
-  if ((event.buttons & 1) === 1) {
+function getPenColor(gridSquare) {
+  let penColor;
+  const currentGridSquareBackgroundColor = gridSquare.style.backgroundColor;
+  if (rainbowMode && currentGridSquareBackgroundColor === "") {
+    let R = Math.floor(Math.random() * 256);
+    let G = Math.floor(Math.random() * 256);
+    let B = Math.floor(Math.random() * 256);
+    let A = 1;
+    penColor = `rgba(${R},${G},${B},${A})`;
+  } else {
+    penColor = DEFAULT_PEN_COLOR;
+  }
+  return penColor;
+}
+
+function colorGridSquares(event, gridSquare) {
+  if (event.buttons & 1) {
     if (gridSquare != null) {
-      gridSquare.style.backgroundColor = getPenColor();
+      gridSquare.style.backgroundColor = getPenColor(gridSquare);
     }
   } else if (event.buttons === 2) {
     if (gridSquare != null) {
-      gridSquare.style.backgroundColor = "white";
+      gridSquare.style.backgroundColor = "";
     }
   }
 }
@@ -117,7 +121,3 @@ squaresPerSideSlider.addEventListener("input", (event) => {
   sliderValueOutput.textContent = numSquaresPerSide;
   generateSketchGrid(numSquaresPerSide);
 });
-
-//update drawing listening to mouseclick + move
-sketchContainer.addEventListener("mousemove", colorGridSquares);
-sketchContainer.addEventListener("mousedown", colorGridSquares);
