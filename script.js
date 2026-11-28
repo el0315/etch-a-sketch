@@ -1,7 +1,7 @@
-// const SKETCH_GRID_AREA = 400;
 const squaresPerSideSlider = document.getElementById("squares-per-side-slider");
 const sliderValueOutput = document.getElementById("slider-value");
 let rainbowMode = false;
+let showingGridlines = false;
 
 const sketchContainer = document.querySelector(".sketch-container");
 sketchContainer.addEventListener("contextmenu", (event) => {
@@ -15,6 +15,7 @@ const clearButton = document.querySelector(".clear-button");
 clearButton.addEventListener("click", () => {
   const gridSquares = document.querySelectorAll(".grid-square");
   gridSquares.forEach((gridSquare) => (gridSquare.style.backgroundColor = ""));
+  updateGridlines();
 });
 
 const toggleGridlinesButton = document.querySelector(
@@ -22,10 +23,15 @@ const toggleGridlinesButton = document.querySelector(
 );
 
 toggleGridlinesButton.addEventListener("click", () => {
-  const gridSquares = document.querySelectorAll(".grid-square");
-  gridSquares.forEach((gridSquare) =>
-    gridSquare.classList.toggle("show-gridlines"),
-  );
+  const gridlineDetail = document.querySelector(".gridline-detail");
+  if (showingGridlines) {
+    showingGridlines = false;
+    gridlineDetail.textContent = "off";
+  } else {
+    showingGridlines = true;
+    gridlineDetail.textContent = "on";
+  }
+  updateGridlines();
 });
 
 const rainbowModeButton = document.querySelector(".rainbow-mode-button");
@@ -73,6 +79,20 @@ function generateSketchGrid(numSquaresPerSide) {
   }
   //needed to replace existing grid squares, if they exist
   sketchContainer.replaceChildren(...rows);
+  updateGridlines()
+}
+
+function updateGridlines() {
+  const gridSquares = document.querySelectorAll(".grid-square");
+  if (showingGridlines) {
+    gridSquares.forEach((gridSquare) =>
+      gridSquare.classList.add("show-gridlines"),
+    );
+  } else {
+    gridSquares.forEach((gridSquare) =>
+      gridSquare.classList.remove("show-gridlines"),
+    );
+  }
 }
 
 function colorGridSquares(event) {

@@ -20,7 +20,8 @@ body {
   margin-top: 50px;
   text-align: center;
   font-size: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
-  font-family: "Times New Roman", Times, serif;
+  font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  letter-spacing: 2px;
 }
 
 .sketch-container {
@@ -92,10 +93,10 @@ button {
   justify-content: center;
   padding: 5px;
   border-radius: 8px;
-  border: 2px solid gray;
   cursor: pointer;
   background-color: lightgray;
   font-size: 18px;
+  gap: 5px;
 }
 
 .clear-button:hover,
