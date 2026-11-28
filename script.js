@@ -1,7 +1,7 @@
 const SKETCH_GRID_AREA = 400;
 const squaresPerSideSlider = document.getElementById("squares-per-side-slider");
 const sliderValueOutput = document.getElementById("slider-value");
-const penColor = "#36454F";
+let rainbowMode = false;
 
 const sketchContainer = document.querySelector(".sketch-container");
 sketchContainer.addEventListener("contextmenu", (event) => {
@@ -17,13 +17,30 @@ clearButton.addEventListener("click", () => {
   gridSquares.forEach((gridSquare) => (gridSquare.style.backgroundColor = ""));
 });
 
-const rainbowModeButton = document.querySelector(".rainbow-mode-button")
+const rainbowModeButton = document.querySelector(".rainbow-mode-button");
 rainbowModeButton.addEventListener("click", () => {
-  rainbowModeButton.classList.toggle("active")
-})
+  rainbowModeButton.classList.toggle("active");
+  if (rainbowMode) {
+    rainbowMode = false;
+  } else {
+    rainbowMode = true;
+  }
+});
+
+function getPenColor() {
+  let penColor;
+  if (rainbowMode) {
+    let R = Math.floor(Math.random() * 255 + 1);
+    let G = Math.floor(Math.random() * 255 + 1);
+    let B = Math.floor(Math.random() * 255 + 1);
+    penColor = `rgb(${R},${G},${B})`;
+  } else {
+    penColor = "#36454F";
+  }
+  return penColor;
+}
 
 function generateGridSquare(gridSquareDimensions) {
-  
   const gridSquare = document.createElement("div");
   gridSquare.classList.add("grid-square");
   gridSquare.style.width = `${gridSquareDimensions}px`;
@@ -56,7 +73,7 @@ function colorGridSquares(event) {
   const gridSquare = event.target.closest(".grid-square");
   if ((event.buttons & 1) === 1) {
     if (gridSquare != null) {
-      gridSquare.style.backgroundColor = penColor;
+      gridSquare.style.backgroundColor = getPenColor();
     }
   } else if (event.buttons === 2) {
     if (gridSquare != null) {
@@ -65,14 +82,13 @@ function colorGridSquares(event) {
   }
 }
 
-
 //Initial etch-a-sketch creation
 generateSketchGrid(Number(squaresPerSideSlider.value));
 
 //update squares per side by listening to slider
 squaresPerSideSlider.addEventListener("input", (event) => {
   const numSquaresPerSide = Number(event.target.value);
-  sliderValueOutput.textContent = numSquaresPerSide
+  sliderValueOutput.textContent = numSquaresPerSide;
   generateSketchGrid(numSquaresPerSide);
 });
 
