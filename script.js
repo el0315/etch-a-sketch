@@ -30,9 +30,9 @@ rainbowModeButton.addEventListener("click", () => {
 function getPenColor() {
   let penColor;
   if (rainbowMode) {
-    let R = Math.floor(Math.random() * 255 + 1);
-    let G = Math.floor(Math.random() * 255 + 1);
-    let B = Math.floor(Math.random() * 255 + 1);
+    let R = Math.floor(Math.random() * 256);
+    let G = Math.floor(Math.random() * 256);
+    let B = Math.floor(Math.random() * 256);
     penColor = `rgb(${R},${G},${B})`;
   } else {
     penColor = "#36454F";
