@@ -2,6 +2,7 @@
     border: 0;
     margin: 0;
     box-sizing: border-box;
+    font-family: sans-serif;
     /* outline: 2px solid blue; */
 }
 
@@ -32,17 +33,14 @@
     background-color: rgba(0, 0, 0, 0.10);
 }
 
-.grid-square:active {
-    background-color: black;
-}
-
 .grid-square-colored {
     background-color: black;
 }
 
 .controls-section {
     display: flex;
-    justify-content: flex-end;
+    justify-content: space-around;
+    align-items: center;
 }
 
 .squares-per-side-slider-container {
@@ -54,4 +52,22 @@
 
 #squares-per-side-slider {
     margin-top: 5px;
+}
+
+.clear-button {
+ padding: 5px;
+ margin: 25px;
+ border-radius: 8px;
+ border: 2px solid gray;
+ cursor: pointer;
+ background-color: lightgray;
+ font-size: 18px
+}
+
+.clear-button:hover {
+    background-color: darkgray;
+}
+
+.clear-button:active {
+    background-color: gray;
 }
