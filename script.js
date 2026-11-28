@@ -1,27 +1,24 @@
 const SKETCH_GRID_AREA = 400;
 const squaresPerSideSlider = document.getElementById("squares-per-side-slider");
 const sliderValueOutput = document.getElementById("slider-value");
-const gridSquareDimensions = SKETCH_GRID_AREA / sliderValueOutput.textContent;
-const numSquaresPerSide = document.getElementById("slider-value").textContent;
-const penColor = "#36454F"
+const penColor = "#36454F";
 
 const sketchContainer = document.querySelector(".sketch-container");
 sketchContainer.addEventListener("contextmenu", (event) => {
   event.preventDefault();
 });
 sketchContainer.addEventListener("mousedown", (event) => {
-    event.preventDefault();
-})
+  event.preventDefault();
+});
 
 const clearButton = document.querySelector(".clear-button");
 clearButton.addEventListener("click", () => {
   const gridSquares = document.querySelectorAll(".grid-square");
-  gridSquares.forEach(
-    (gridSquare) => (gridSquare.style.backgroundColor = ""),
-  );
+  gridSquares.forEach((gridSquare) => (gridSquare.style.backgroundColor = ""));
 });
 
 function generateGridSquare(gridSquareDimensions) {
+  
   const gridSquare = document.createElement("div");
   gridSquare.classList.add("grid-square");
   gridSquare.style.width = `${gridSquareDimensions}px`;
@@ -38,11 +35,12 @@ function generateRow(numSquaresPerSide, gridSquareDimensions) {
   return row;
 }
 
-function generateSketchGrid(numSquaresPerSide, gridSquareDimensions) {
+function generateSketchGrid(numSquaresPerSide) {
+  const gridSquareDimensions = SKETCH_GRID_AREA / numSquaresPerSide;
   //needed to replace existing grid squares, if they exist
   sketchContainer.replaceChildren();
 
-  for (let i = 1; i <= numSquaresPerSide; i++) {
+  for (let i = 0; i < numSquaresPerSide; i++) {
     sketchContainer.append(
       generateRow(numSquaresPerSide, gridSquareDimensions),
     );
@@ -63,16 +61,13 @@ function colorGridSquares(event) {
 }
 
 //Initial etch-a-sketch creation
-generateSketchGrid(
-  numSquaresPerSide,
-  gridSquareDimensions,
-);
+generateSketchGrid(Number(squaresPerSideSlider.value));
 
 //update squares per side by listening to slider
 squaresPerSideSlider.addEventListener("input", (event) => {
-  sliderValueOutput.textContent = event.target.value;
-  const gridSquareDimensions = SKETCH_GRID_AREA / sliderValueOutput.textContent;
-  generateSketchGrid(sliderValueOutput.textContent, gridSquareDimensions);
+  const numSquaresPerSide = Number(event.target.value);
+  sliderValueOutput.textContent = numSquaresPerSide
+  generateSketchGrid(numSquaresPerSide);
 });
 
 //update drawing listening to mouseclick + move
