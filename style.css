@@ -3,11 +3,11 @@
   margin: 0;
   box-sizing: border-box;
   font-family: sans-serif;
-  outline: 1px solid #eee;
+  /* outline: 1px solid white; */
 }
 
 body {
-  background-color: hsl(55, 67%, 90%);
+  background-color: hsl(230, 14%, 8%);
 }
 
 .row {
@@ -15,20 +15,27 @@ body {
   flex: 1;
 }
 
+.main-title {
+  color: hsl(59, 95%, 43%);
+  margin-top: 50px;
+  text-align: center;
+  font-size: 60px;
+  font-family: "Times New Roman", Times, serif;
+}
+
 .sketch-container {
   display: flex;
-  width: 500px;
-  height: 500px;
+  width: 600px;
+  height: 600px;
   border: 2px solid black;
-  margin-top: 40px;
-  margin-left: auto;
-  margin-right: auto;
+  margin-top: 20px;
   flex-direction: column;
 }
 
 .grid-square {
   background-color: white;
   flex: 1;
+  outline: 1px solid #eee;
 }
 .grid-square:hover {
   background-color: rgba(0, 0, 0, 0.9);
@@ -40,20 +47,34 @@ body {
 
 .ui-container {
   display: flex;
+  justify-content: center;
+  gap: 80px;
+}
+
+.title-and-sketch-container {
+  display: flex;
+  flex-direction: column;
 }
 
 .controls-container {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  margin-left: 50px;
   gap: 20px;
+  flex-basis: 200px;
 }
 
+.slider-label {
+  padding: 7px;
+  font-weight: 100;
+  color: white;
+  font-size: 18px;
+
+  text-align: center;
+}
 .squares-per-side-slider-container {
   display: flex;
   flex-direction: column;
-  width: 200px;
 }
 
 .buttons-container {
@@ -62,8 +83,7 @@ body {
   gap: 20px;
 }
 
-.clear-button,
-.rainbow-mode-button {
+button {
   padding: 5px;
   border-radius: 8px;
   border: 2px solid gray;
@@ -72,11 +92,13 @@ body {
   font-size: 18px;
 }
 
-.clear-button:hover {
+.clear-button:hover,
+.toggle-gridlines-button:hover {
   background-color: darkgray;
 }
 
-.clear-button:active {
+.clear-button:active,
+.toggle-gridlines-button:hover {
   background-color: gray;
 }
 
@@ -85,9 +107,17 @@ body {
   border: 2px solid rebeccapurple;
 }
 
-.rainbow-mode-button:hover,
+.rainbow-mode-button:hover {
+  background: linear-gradient(
+    45deg,
+    hsl(315, 76%, 55%),
+    hsl(165, 53%, 49%),
+    hsl(51, 87%, 43%)
+  );
+}
+
 .rainbow-mode-button.active {
-  border: 2px solid hsl(300, 100%, 50%);
+  outline: 1px solid hsl(300, 100%, 50%);
   background: linear-gradient(
     45deg,
     hsl(315, 76%, 55%),

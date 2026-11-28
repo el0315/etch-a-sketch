@@ -11,7 +11,9 @@
     <div class="ui-container">
       <div class="controls-container">
         <div class="squares-per-side-slider-container">
-          <p>Squares per side: <span id="slider-value">35</span></p>
+          <p class="slider-label">
+            Squares per side: <span id="slider-value">35</span>
+          </p>
           <input
             type="range"
             id="squares-per-side-slider"
@@ -24,10 +26,14 @@
         </div>
         <div class="buttons-container">
           <button class="rainbow-mode-button">Rainbow Mode</button>
+          <button class="toggle-gridlines-button">Toggle grid</button>
           <button class="clear-button">Clear</button>
         </div>
       </div>
-      <div class="sketch-container"></div>
+      <div class="title-and-sketch-container">
+        <h1 class="main-title">Etch-a-Sketch</h1>
+        <div class="sketch-container"></div>
+      </div>
     </div>
   </body>
 </html>
