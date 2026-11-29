@@ -45,11 +45,15 @@ rainbowModeButton.addEventListener("click", () => {
   }
 });
 
-
 function generateGridSquare() {
   const gridSquare = document.createElement("div");
   gridSquare.classList.add("grid-square");
-  gridSquare.addEventListener("mouseenter", (event) => colorGridSquares(event, gridSquare))
+  gridSquare.addEventListener("mouseenter", (event) =>
+    colorGridSquares(event, gridSquare),
+  );
+  gridSquare.addEventListener("mousedown", (event) =>
+    colorGridSquares(event, gridSquare),
+  );
   return gridSquare;
 }
 
@@ -87,15 +91,21 @@ function updateGridlines() {
 
 function getPenColor(gridSquare) {
   let penColor;
+  let R = Math.floor(Math.random() * 256);
+  let G = Math.floor(Math.random() * 256);
+  let B = Math.floor(Math.random() * 256);
+  let A = 0.9;
   const currentGridSquareBackgroundColor = gridSquare.style.backgroundColor;
-  if (rainbowMode && currentGridSquareBackgroundColor === "") {
-    let R = Math.floor(Math.random() * 256);
-    let G = Math.floor(Math.random() * 256);
-    let B = Math.floor(Math.random() * 256);
-    let A = 1;
-    penColor = `rgba(${R},${G},${B},${A})`;
-  } else {
+
+  if (!rainbowMode && currentGridSquareBackgroundColor === "") {
     penColor = DEFAULT_PEN_COLOR;
+  } else if (rainbowMode && currentGridSquareBackgroundColor === "") {
+    penColor = `rgba(${R},${G},${B},${A})`;
+  } else if(Number(currentGridSquareBackgroundColor.at(-2)) > 0) {
+    //update the alpha value of the background color string :)
+    penColor =
+      currentGridSquareBackgroundColor.slice(0, -2) +
+      `${Number(currentGridSquareBackgroundColor.at(-2)) - 1}`;
   }
   return penColor;
 }
@@ -103,7 +113,9 @@ function getPenColor(gridSquare) {
 function colorGridSquares(event, gridSquare) {
   if (event.buttons & 1) {
     if (gridSquare != null) {
+      // console.log(gridSquare.style.backgroundColor);
       gridSquare.style.backgroundColor = getPenColor(gridSquare);
+      // console.log(gridSquare.style.backgroundColor);
     }
   } else if (event.buttons === 2) {
     if (gridSquare != null) {
